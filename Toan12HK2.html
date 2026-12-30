@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOÁN 12 – HỌC KÌ II | Thầy Hồng Trung – 0917 668 948</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --m-dam: #1c7378;
+      --m-dark: #114d52;
+      --m-nhat: #edf8f8;
+      --m-vien: #cde8ea;
+      --nen: #eef5f5;
+      --vien: #d4e3e4;
+      --card: #ffffff;
+      --chu: #162425;
+      --nhat: #526668;
+      --c-bg: #1c7378;
+      --c-tc: #8d3567;
+      --c-lt: #2c5d96;
+      --c-kt: #ba3a2c;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --no: #dc2626;
+      --no-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(22, 36, 37, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--nen);
+      color: var(--chu);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .khung { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .dau {
+      background: linear-gradient(135deg, #0f5661 0%, #1c7378 55%, #4ea5aa 100%);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(15, 86, 97, 0.18);
+    }
+    .dau .khung {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      padding-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .dau-left { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.16);
+      border: 1.5px solid rgba(255,255,255,0.34);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .dau h1 { margin: 0; font-size: clamp(1.25rem, 3vw, 1.85rem); font-weight: 800; line-height: 1.2; }
+    .dau .phu { margin: 3px 0 0; font-size: 0.94rem; opacity: 0.94; }
+
+    /* Sticky Subbar */
+    .subbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--vien);
+      box-shadow: 0 2px 10px rgba(22,36,37,0.04);
+    }
+    .subbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--vien);
+      background: #fff;
+      color: var(--chu);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--m-dam); color: var(--m-dam); background: var(--m-nhat); }
+    .btn.active, .btn.primary { background: var(--m-dam); border-color: var(--m-dam); color: #fff; }
+    .btn.m-bg { background: var(--c-bg); border-color: var(--c-bg); color: #fff; }
+    .btn.m-tc { background: var(--c-tc); border-color: var(--c-tc); color: #fff; }
+    .btn.m-lt { background: var(--c-lt); border-color: var(--c-lt); color: #fff; }
+    .btn.m-kt { background: var(--c-kt); border-color: var(--c-kt); color: #fff; }
+    .btn.m-bg:hover, .btn.m-tc:hover, .btn.m-lt:hover, .btn.m-kt:hover { filter: brightness(1.08); color: #fff; }
+
+    .search-input {
+      min-height: 44px;
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--vien);
+      background: #f8fcfc;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--m-dam); background: #fff; }
+
+    main { flex: 1 0 auto; padding: 20px 0 42px; }
+
+    /* Portal Cards */
+    .chapter-card {
+      background: var(--card);
+      border: 1px solid var(--vien);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .chapter-head {
+      padding: 13px 18px;
+      background: var(--m-nhat);
+      font-weight: 800;
+      font-size: 16.5px;
+      color: var(--m-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lesson-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      border-top: 1px dashed var(--vien);
+    }
+    .lesson-title { font-weight: 700; font-size: 15.5px; }
+    .lesson-sub { font-size: 12.5px; color: var(--nhat); }
+    .mode-group { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* Lesson Study Views */
+    .theory-box {
+      background: #ffffff;
+      border: 1px solid var(--m-vien);
+      border-left: 5px solid var(--m-dam);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .theory-box h3 { margin: 0 0 8px; color: var(--m-dark); font-size: 16px; }
+    .theory-box ul { margin: 0; padding-left: 20px; }
+    .theory-box li { margin-bottom: 5px; }
+
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--vien);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.ok-b { border-color: #16a34a; }
+    .q-card.no-b { border-color: #dc2626; }
+    .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .q-badge {
+      background: var(--m-dam);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .q-body { display: flex; gap: 18px; align-items: flex-start; }
+    .q-text { flex: 1; min-width: 0; }
+    .q-fig { flex: 0 0 290px; text-align: center; }
+    .math-svg { width: 100%; max-width: 290px; height: auto; border: 1px solid var(--vien); border-radius: 10px; }
+
+    .opts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .opt-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--vien);
+      background: #f8fcfc;
+      color: var(--chu);
+      font-family: inherit;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn.sel { border-color: var(--m-dam); background: var(--m-nhat); font-weight: 700; }
+    .opt-btn.ok { border-color: #16a34a; background: var(--ok-bg); color: #14532d; font-weight: 700; }
+    .opt-btn.no { border-color: #dc2626; background: var(--no-bg); color: #7f1d1d; }
+    .opt-k {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .opt-btn.ok .opt-k { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .opt-btn.no .opt-k { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .opt-btn.sel .opt-k { background: var(--m-dam); color: #fff; border-color: var(--m-dam); }
+
+    .tf-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--vien);
+      background: #f8fcfc;
+    }
+    .tf-row.ok { background: var(--ok-bg); border-color: #16a34a; }
+    .tf-row.no { background: var(--no-bg); border-color: #dc2626; }
+    .tf-btns { display: flex; gap: 6px; }
+    .tf-b {
+      min-height: 44px;
+      min-width: 66px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tf-b.s-t { background: var(--m-dam); color: #fff; border-color: var(--m-dam); }
+    .tf-b.s-f { background: #475569; color: #fff; border-color: #475569; }
+
+    .short-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    .short-in {
+      min-height: 46px;
+      width: 210px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .short-in.ok { border-color: #16a34a; background: var(--ok-bg); }
+    .short-in.no { border-color: #dc2626; background: var(--no-bg); }
+
+    .sol-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--m-dam);
+      font-size: 15px;
+    }
+    .sol-method {
+      font-size: 13.5px;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .sol-list { margin: 6px 0 0; padding-left: 18px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .pill.no { background: var(--no-bg); color: var(--no); }
+
+    /* Beamer Fullscreen Overlay */
+    .beamer-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+    }
+    .beamer-card {
+      flex: 1;
+      background: #fff;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .beamer-top {
+      background: linear-gradient(90deg, #114d52, #8d3567);
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .beamer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 34px;
+      font-size: var(--bf, 22px);
+    }
+    .beamer-foot {
+      background: #f1f5f9;
+      border-top: 1px solid var(--vien);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer {
+      background: #163b40;
+      color: #e2f1f2;
+      padding: 16px 0;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .q-body { flex-direction: column; }
+      .q-fig { flex: none; width: 100%; }
+      .opts-grid { grid-template-columns: 1fr; }
+      .mode-group { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+      .beamer-body { padding: 16px; font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dau">
+    <div class="khung">
+      <div class="dau-left">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect x="3" y="3" width="30" height="30" rx="8" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+            <text x="18" y="25" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800" font-family="Georgia, serif">∫12</text>
+          </svg>
+        </div>
+        <div>
+          <h1>TOÁN 12 – HỌC KÌ II (2026 – 2027)</h1>
+          <p class="phu">Biên soạn &amp; Giảng dạy: Thầy Hồng Trung – 0917 668 948 · 100% Nội dung &amp; 4 Chế độ tương tác độc lập</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="subbar" id="subbar"></div>
+  <main class="khung" id="appRoot"></main>
+
+  <footer>
+    <strong>Thầy Hồng Trung – 0917 668 948</strong> · Hệ thống bài giảng Toán 12 Học kì II (CT GDPT 2018 – KNTT)
+  </footer>
+
+  <script>
+    const COURSE = {"meta": {"title": "TOÁN 12 – HỌC KÌ II (NĂM HỌC 2026 – 2027)", "subtitle": "Biên soạn & Giảng dạy: Thầy Hồng Trung – 0917 668 948 · Chương trình GDPT 2018 (KNTT)", "author": "Thầy Hồng Trung – 0917 668 948"}, "chapters": [{"id": "C4", "title": "Chương IV. Nguyên hàm và Tích phân", "lessons": [{"id": "L12C4B1", "title": "Bài 1. Nguyên hàm", "duration": 25, "summary": "<ul><li>$F(x)$ là nguyên hàm của $f(x)$ trên $K$ nếu $F'(x) = f(x),\\; \\forall x \\in K$.</li><li>Các công thức cơ bản: $\\int x^\\alpha dx = \\dfrac{x^{\\alpha+1}}{\\alpha+1} + C\\; (\\alpha \\ne -1)$; $\\int \\dfrac{1}{x}dx = \\ln|x| + C$; $\\int e^x dx = e^x + C$; $\\int \\sin x dx = -\\cos x + C$; $\\int \\cos x dx = \\sin x + C$.</li><li>Tính chất tuyến tính: $\\int [k f(x) \\pm g(x)]dx = k\\int f(x)dx \\pm \\int g(x)dx$.</li></ul>", "questions": [{"id": "C4B1-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Họ tất cả các nguyên hàm của hàm số $f(x) = 3x^2 - 1$ là", "options": ["$x^3 - x + C$", "$6x + C$", "$x^3 + x + C$", "$3x^3 - x + C$"], "answer": 0, "method": "Áp dụng công thức $\\int x^\\alpha dx = \\dfrac{x^{\\alpha+1}}{\\alpha+1} + C$ cho từng số hạng.", "solution": "Ta có $\\int (3x^2 - 1)\\,dx = 3\\cdot\\dfrac{x^3}{3} - x + C = x^3 - x + C$. <strong>Chọn A.</strong>"}, {"id": "C4B1-2", "part": "I", "num": 2, "type": "mcq", "points": 0.5, "prompt": "Nguyên hàm của hàm số $f(x) = \\cos x + e^x$ là", "options": ["$-\\sin x + e^x + C$", "$\\sin x + e^x + C$", "$\\sin x + \\dfrac{e^{x+1}}{x+1} + C$", "$-\\sin x - e^x + C$"], "answer": 1, "method": "Dùng bảng nguyên hàm cơ bản của $\\cos x$ và $e^x$.", "solution": "$\\int (\\cos x + e^x)\\,dx = \\sin x + e^x + C$. <strong>Chọn B.</strong>"}, {"id": "C4B1-3", "part": "I", "num": 3, "type": "mcq", "points": 0.5, "prompt": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x) = 3x^2 - 1$ thỏa mãn $F(0) = 1$. Giá trị $F(2)$ bằng", "options": ["$5$", "$6$", "$7$", "$8$"], "answer": 2, "method": "Tìm họ nguyên hàm $F(x) = x^3 - x + C$, dùng $F(0)=1$ tìm $C$, rồi tính $F(2)$.", "solution": "$F(x) = x^3 - x + C$. Vì $F(0) = 1 \\Rightarrow C = 1 \\Rightarrow F(x) = x^3 - x + 1$. Vậy $F(2) = 8 - 2 + 1 = 7$. <strong>Chọn C.</strong>"}, {"id": "C4B1-4", "part": "II", "num": 4, "type": "tf", "points": 1.0, "prompt": "Cho hàm số $f(x) = x^2 + 2$ và $F(x)$ là một nguyên hàm của $f(x)$ thỏa mãn $F(0) = 1$. Xét tính đúng sai của các khẳng định sau:", "items": [{"label": "a", "text": "$F'(x) = x^2 + 2$ với mọi $x \\in \\mathbb{R}$.", "answer": true}, {"label": "b", "text": "$F(x) = \\dfrac{x^3}{3} + 2x + 1$.", "answer": true}, {"label": "c", "text": "$F(3) = 15$.", "answer": false}, {"label": "d", "text": "Hàm số $G(x) = F(x) - 5$ cũng là một nguyên hàm của $f(x)$.", "answer": true}], "method": "Tìm $F(x)$ từ $F'(x)=f(x)$ và $F(0)=1$, sau đó kiểm tra từng ý.", "solution": "<ul class='sol-list'><li><strong>a) Đúng.</strong> Theo định nghĩa nguyên hàm.</li><li><strong>b) Đúng.</strong> $F(x) = \\dfrac{x^3}{3} + 2x + C$; do $F(0)=1 \\Rightarrow C=1$.</li><li><strong>c) Sai.</strong> $F(3) = \\dfrac{27}{3} + 6 + 1 = 16 \\ne 15$.</li><li><strong>d) Đúng.</strong> Hai nguyên hàm sai khác nhau một hằng số.</li></ul>"}, {"id": "C4B1-5", "part": "III", "num": 5, "type": "short", "points": 1.0, "prompt": "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = 4x^3 - 2x + 3$ thỏa mãn $F(1) = 5$. Tính $F(2)$.", "answer": "20", "accepted": ["20", "20.0", "20,0"], "method": "Tìm $F(x) = x^4 - x^2 + 3x + C$, xác định $C$ từ $F(1)=5$, rồi thay $x=2$.", "solution": "$F(x) = x^4 - x^2 + 3x + C$. Vì $F(1) = 1 - 1 + 3 + C = 5 \\Rightarrow C = 2$.<br>Suy ra $F(2) = 16 - 4 + 6 + 2 = \\mathbf{20}$."}]}, {"id": "L12C4B2", "title": "Bài 2. Tích phân", "duration": 25, "summary": "<ul><li>Công thức Newton–Leibniz: $\\displaystyle\\int_a^b f(x)\\,dx = F(b) - F(a)$ với $F'(x) = f(x)$.</li><li>Tính chất: $\\int_a^a f(x)dx = 0$; $\\int_a^b f(x)dx = -\\int_b^a f(x)dx$; $\\int_a^c f(x)dx = \\int_a^b f(x)dx + \\int_b^c f(x)dx$.</li></ul>", "questions": [{"id": "C4B2-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Giá trị của tích phân $I = \\displaystyle\\int_0^2 (3x^2 - 2x + 1)\\,dx$ bằng", "options": ["$4$", "$6$", "$8$", "$10$"], "answer": 1, "method": "Tìm nguyên hàm $F(x) = x^3 - x^2 + x$ rồi thế cận $0$ và $2$.", "solution": "$I = \\left.\\left(x^3 - x^2 + x\\right)\\right|_0^2 = (8 - 4 + 2) - 0 = 6$. <strong>Chọn B.</strong>"}, {"id": "C4B2-2", "part": "I", "num": 2, "type": "mcq", "points": 0.5, "prompt": "Biết $\\displaystyle\\int_0^2 f(x)\\,dx = 5$ và $\\displaystyle\\int_2^5 f(x)\\,dx = -2$. Giá trị $\\displaystyle\\int_0^5 f(x)\\,dx$ bằng", "options": ["$7$", "$-7$", "$3$", "$-3$"], "answer": 2, "method": "Dùng tính chất cộng đoạn cận của tích phân.", "solution": "$\\int_0^5 f(x)\\,dx = \\int_0^2 f(x)\\,dx + \\int_2^5 f(x)\\,dx = 5 + (-2) = 3$. <strong>Chọn C.</strong>"}, {"id": "C4B2-3", "part": "I", "num": 3, "type": "mcq", "points": 0.5, "prompt": "Tính tích phân $J = \\displaystyle\\int_0^{\\pi/2} \\sin x\\,dx$.", "options": ["$0$", "$1$", "$-1$", "$2$"], "answer": 1, "method": "Nguyên hàm của $\\sin x$ là $-\\cos x$.", "solution": "$J = \\left.(-\\cos x)\\right|_0^{\\pi/2} = -\\cos\\dfrac{\\pi}{2} + \\cos 0 = 0 + 1 = 1$. <strong>Chọn B.</strong>"}, {"id": "C4B2-4", "part": "II", "num": 4, "type": "tf", "points": 1.0, "prompt": "Cho hai hàm số $f(x), g(x)$ liên tục trên $[1;4]$ thỏa mãn $\\displaystyle\\int_1^4 f(x)\\,dx = 6$ và $\\displaystyle\\int_1^4 g(x)\\,dx = -2$. Xét tính đúng sai:", "items": [{"label": "a", "text": "$\\displaystyle\\int_4^1 f(x)\\,dx = -6$.", "answer": true}, {"label": "b", "text": "$\\displaystyle\\int_1^4 [f(x) + g(x)]\\,dx = 4$.", "answer": true}, {"label": "c", "text": "$\\displaystyle\\int_1^4 [2f(x) - 3g(x)]\\,dx = 6$.", "answer": false}, {"label": "d", "text": "$\\displaystyle\\int_1^4 [f(x) + 2]\\,dx = 12$.", "answer": true}], "method": "Áp dụng tính chất tuyến tính và $\\int_1^4 2\\,dx = 2(4-1)=6$.", "solution": "<ul class='sol-list'><li><strong>a) Đúng.</strong> Đổi cận thì đổi dấu tích phân.</li><li><strong>b) Đúng.</strong> $6 + (-2) = 4$.</li><li><strong>c) Sai.</strong> $2(6) - 3(-2) = 12 + 6 = 18 \\ne 6$.</li><li><strong>d) Đúng.</strong> $6 + 2(4 - 1) = 6 + 6 = 12$.</li></ul>"}, {"id": "C4B2-5", "part": "III", "num": 5, "type": "short", "points": 1.0, "prompt": "Biết $\\displaystyle\\int_1^3 \\left(2x + \\dfrac{1}{x}\\right)\\,dx = a + \\ln b$ với $a, b \\in \\mathbb{Z}$. Tính tổng $a + b$.", "answer": "11", "accepted": ["11"], "method": "Tính nguyên hàm $x^2 + \\ln|x|$ rồi thế cận $1$ và $3$.", "solution": "$\\int_1^3 \\left(2x + \\dfrac{1}{x}\\right)\\,dx = \\left.\\left(x^2 + \\ln x\\right)\\right|_1^3 = (9 + \\ln 3) - (1 + 0) = 8 + \\ln 3$.<br>Vậy $a = 8, b = 3 \\Rightarrow a + b = \\mathbf{11}$."}]}, {"id": "L12C4B3", "title": "Bài 3. Ứng dụng hình học của tích phân", "duration": 30, "summary": "<ul><li>Diện tích hình phẳng giới hạn bởi $y=f(x), y=g(x), x=a, x=b$: $S = \\displaystyle\\int_a^b |f(x)-g(x)|\\,dx$.</li><li>Thể tích khối tròn xoay quanh $Ox$: $V = \\pi\\displaystyle\\int_a^b [f(x)]^2\\,dx$.</li><li>Thể tích vật thể có thiết diện $S(x)$: $V = \\displaystyle\\int_a^b S(x)\\,dx$.</li></ul>", "questions": [{"id": "C4B3-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Diện tích hình phẳng giới hạn bởi hai đồ thị $y = x^2$ và $y = 2x$ (như hình vẽ bên) bằng", "svg": "<svg viewBox=\"0 0 300 220\" class=\"math-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrC4\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <rect width=\"300\" height=\"220\" fill=\"#ffffff\" rx=\"8\"/>\n  <path d=\"M 60 180 L 200 40 Q 130 180 60 180 Z\" fill=\"#99f6e4\" fill-opacity=\"0.65\"/>\n  <line x1=\"25\" y1=\"180\" x2=\"275\" y2=\"180\" stroke=\"#0f172a\" stroke-width=\"1.8\" marker-end=\"url(#arrC4)\"/>\n  <line x1=\"60\" y1=\"205\" x2=\"60\" y2=\"18\" stroke=\"#0f172a\" stroke-width=\"1.8\" marker-end=\"url(#arrC4)\"/>\n  <line x1=\"40\" y1=\"200\" x2=\"225\" y2=\"15\" stroke=\"#0f4c81\" stroke-width=\"2.2\"/>\n  <path d=\"M 60 180 Q 130 180 200 40\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.3\"/>\n  <line x1=\"200\" y1=\"40\" x2=\"200\" y2=\"180\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"60\" y1=\"40\" x2=\"200\" y2=\"40\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"60\" cy=\"180\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"200\" cy=\"40\" r=\"3.8\" fill=\"#0f172a\"/>\n  <text x=\"268\" y=\"196\" font-size=\"13\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">x</text>\n  <text x=\"68\" y=\"24\" font-size=\"13\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">y</text>\n  <text x=\"45\" y=\"195\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">O</text>\n  <text x=\"200\" y=\"196\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">2</text>\n  <text x=\"48\" y=\"45\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"end\" fill=\"#0f172a\">4</text>\n  <text x=\"210\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#0f4c81\">y = 2x</text>\n  <text x=\"165\" y=\"138\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\">y = x²</text>\n</svg>", "options": ["$\\dfrac{2}{3}$", "$\\dfrac{4}{3}$", "$\\dfrac{8}{3}$", "$2$"], "answer": 1, "method": "Tìm hoành độ giao điểm $x^2 = 2x \\Leftrightarrow x=0, x=2$ rồi tính $\\int_0^2 (2x - x^2)\\,dx$.", "solution": "Phương trình hoành độ giao điểm: $x^2 = 2x \\Leftrightarrow x = 0$ hoặc $x = 2$.<br>$S = \\int_0^2 (2x - x^2)\\,dx = \\left.\\left(x^2 - \\dfrac{x^3}{3}\\right)\\right|_0^2 = 4 - \\dfrac{8}{3} = \\dfrac{4}{3}$. <strong>Chọn B.</strong>"}, {"id": "C4B3-2", "part": "I", "num": 2, "type": "mcq", "points": 0.5, "prompt": "Thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi đồ thị $y = \\sqrt{x}$, trục $Ox$ và hai đường thẳng $x = 0$, $x = 4$ quanh trục $Ox$ bằng", "options": ["$4\\pi$", "$8\\pi$", "$16\\pi$", "$8$"], "answer": 1, "method": "Áp dụng $V = \\pi \\int_0^4 (\\sqrt{x})^2\\,dx$.", "solution": "$V = \\pi \\int_0^4 x\\,dx = \\pi \\left.\\dfrac{x^2}{2}\\right|_0^4 = 8\\pi$. <strong>Chọn B.</strong>"}, {"id": "C4B3-3", "part": "II", "num": 3, "type": "tf", "points": 1.0, "prompt": "Cho hình phẳng $(H)$ giới hạn bởi parabol $y = 4 - x^2$ và trục hoành $Ox$. Xét tính đúng sai:", "items": [{"label": "a", "text": "Parabol cắt trục hoành tại hai điểm có hoành độ $x = -2$ và $x = 2$.", "answer": true}, {"label": "b", "text": "Diện tích hình phẳng $(H)$ là $S = \\displaystyle\\int_{-2}^2 (4 - x^2)\\,dx$.", "answer": true}, {"label": "c", "text": "Giá trị diện tích hình phẳng $(H)$ bằng $\\dfrac{16}{3}$.", "answer": false}, {"label": "d", "text": "Thể tích khối tròn xoay khi quay $(H)$ quanh $Ox$ là $V = \\pi\\displaystyle\\int_{-2}^2 (4 - x^2)^2\\,dx$.", "answer": true}], "method": "Giải $4 - x^2 = 0$, tính $S = \\int_{-2}^2 (4 - x^2)\\,dx$ và kiểm tra công thức $V$.", "solution": "<ul class='sol-list'><li><strong>a) Đúng.</strong> $4 - x^2 = 0 \\Leftrightarrow x = \\pm 2$.</li><li><strong>b) Đúng.</strong> Vì $4 - x^2 \\ge 0$ trên $[-2;2]$.</li><li><strong>c) Sai.</strong> $S = 2\\left.\\left(4x - \\dfrac{x^3}{3}\\right)\\right|_0^2 = 2\\left(8 - \\dfrac{8}{3}\\right) = \\dfrac{32}{3} \\ne \\dfrac{16}{3}$.</li><li><strong>d) Đúng.</strong> Theo công thức thể tích tròn xoay quanh $Ox$.</li></ul>"}, {"id": "C4B3-4", "part": "III", "num": 4, "type": "short", "points": 1.0, "prompt": "Một cổng chào có dạng hình parabol chiều rộng chân cổng là $4\\text{ m}$ và chiều cao là $4\\text{ m}$ (như hình vẽ bên). Người ta trang trí kính toàn bộ bề mặt cổng với giá $1{,}5$ triệu đồng/$\\text{m}^2$. Tính tổng số tiền trang trí (đơn vị: triệu đồng).", "svg": "<svg viewBox=\"0 0 300 200\" class=\"math-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"300\" height=\"200\" fill=\"#ffffff\" rx=\"8\"/>\n  <path d=\"M 55 165 Q 150 -85 245 165 Z\" fill=\"#dbeafe\" stroke=\"#0f4c81\" stroke-width=\"2.4\"/>\n  <line x1=\"25\" y1=\"165\" x2=\"275\" y2=\"165\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"165\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"55\" cy=\"165\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"245\" cy=\"165\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"150\" cy=\"40\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"150\" y=\"185\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">Chiều rộng = 4 m</text>\n  <text x=\"158\" y=\"108\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">h = 4 m</text>\n  <text x=\"150\" y=\"28\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f4c81\">Cổng Parabol: y = 4 − x²</text>\n</svg>", "answer": "16", "accepted": ["16", "16.0", "16,0"], "method": "Đặt hệ trục sao cho parabol là $y = 4 - x^2$ trên $[-2;2]$, tính diện tích $S$ rồi nhân đơn giá $1{,}5$.", "solution": "Chọn hệ trục tọa độ phù hợp, phương trình parabol là $y = 4 - x^2$ với $x \\in [-2;2]$.<br>Diện tích cổng: $S = \\int_{-2}^2 (4 - x^2)\\,dx = \\dfrac{32}{3}\\text{ (m}^2\\text{)}$.<br>Tổng chi phí: $\\dfrac{32}{3} \\times 1{,}5 = \\mathbf{16}$ (triệu đồng)."}]}, {"id": "L12C4OT", "title": "Ôn tập Chương IV & Toán thực tế", "duration": 30, "summary": "<ul><li>Quãng đường vật chuyển động từ $t_1$ đến $t_2$: $s = \\displaystyle\\int_{t_1}^{t_2} v(t)\\,dt$.</li><li>Vận tốc từ gia tốc: $v(t) = \\int a(t)\\,dt$ kết hợp điều kiện ban đầu $v(0)$.</li></ul>", "questions": [{"id": "C4OT-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Một chất điểm chuyển động thẳng với vận tốc $v(t) = 3t^2 + 2t$ (m/s). Quãng đường chất điểm đi được trong $4$ giây đầu tiên (từ $t = 0$ đến $t = 4$) bằng", "options": ["$64\\text{ m}$", "$72\\text{ m}$", "$80\\text{ m}$", "$96\\text{ m}$"], "answer": 2, "method": "Tính $s = \\int_0^4 (3t^2 + 2t)\\,dt$.", "solution": "$s = \\int_0^4 (3t^2 + 2t)\\,dt = \\left.(t^3 + t^2)\\right|_0^4 = 64 + 16 = 80\\text{ (m)}$. <strong>Chọn C.</strong>"}, {"id": "C4OT-2", "part": "I", "num": 2, "type": "mcq", "points": 0.5, "prompt": "Một ô tô đang chạy với vận tốc $20\\text{ m/s}$ thì người lái đạp phanh; từ thời điểm đó ô tô chuyển động chậm dần đều với vận tốc $v(t) = -5t + 20$ (m/s). Từ lúc đạp phanh đến khi dừng hẳn, ô tô đi thêm được bao nhiêu mét?", "options": ["$20\\text{ m}$", "$40\\text{ m}$", "$60\\text{ m}$", "$80\\text{ m}$"], "answer": 1, "method": "Tìm thời điểm dừng $v(t)=0 \\Rightarrow t=4$, rồi tính $s = \\int_0^4 (-5t+20)\\,dt$.", "solution": "Ô tô dừng khi $-5t + 20 = 0 \\Leftrightarrow t = 4\\text{ (s)}$.<br>Quãng đường: $s = \\int_0^4 (-5t + 20)\\,dt = \\left.\\left(-\\dfrac{5}{2}t^2 + 20t\\right)\\right|_0^4 = -40 + 80 = 40\\text{ (m)}$. <strong>Chọn B.</strong>"}, {"id": "C4OT-3", "part": "III", "num": 3, "type": "short", "points": 1.0, "prompt": "Tốc độ bơm nước vào một bể rỗng tại thời điểm $t$ (phút) là $v(t) = 6t + 10$ (lít/phút). Hỏi sau $10$ phút đầu tiên, lượng nước bơm được vào bể là bao nhiêu lít?", "answer": "400", "accepted": ["400"], "method": "Tính $V = \\int_0^{10} (6t + 10)\\,dt$.", "solution": "$V = \\int_0^{10} (6t + 10)\\,dt = \\left.(3t^2 + 10t)\\right|_0^{10} = 300 + 100 = \\mathbf{400}$ (lít)."}]}]}, {"id": "C5", "title": "Chương V. Phương pháp tọa độ trong không gian Oxyz", "lessons": [{"id": "L12C5B1", "title": "Bài 1. Phương trình mặt phẳng", "duration": 25, "summary": "<ul><li>Mặt phẳng $(P): Ax + By + Cz + D = 0$ có vectơ pháp tuyến $\\vec{n} = (A;B;C)$.</li><li>Phương trình đoạn chắn qua $(a;0;0), (0;b;0), (0;0;c)$: $\\dfrac{x}{a} + \\dfrac{y}{b} + \\dfrac{z}{c} = 1$.</li><li>Khoảng cách từ $M(x_0;y_0;z_0)$ đến $(P)$: $d(M,(P)) = \\dfrac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$.</li></ul>", "questions": [{"id": "C5B1-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Trong không gian $Oxyz$, vectơ nào sau đây là một vectơ pháp tuyến của mặt phẳng $(P): 2x - 3y + z - 5 = 0$?", "options": ["$\\vec{n}_1 = (2;-3;1)$", "$\\vec{n}_2 = (2;3;1)$", "$\\vec{n}_3 = (2;-3;-5)$", "$\\vec{n}_4 = (-2;-3;1)$"], "answer": 0, "method": "Đọc trực tiếp hệ số của $x, y, z$ trong phương trình mặt phẳng.", "solution": "Mặt phẳng $(P): 2x - 3y + z - 5 = 0$ có một vectơ pháp tuyến là $\\vec{n} = (2;-3;1)$. <strong>Chọn A.</strong>"}, {"id": "C5B1-2", "part": "I", "num": 2, "type": "mcq", "points": 0.5, "prompt": "Khoảng cách từ điểm $M(1;2;-1)$ đến mặt phẳng $(P): 2x - y + 2z - 5 = 0$ bằng", "options": ["$\\dfrac{5}{3}$", "$\\dfrac{7}{3}$", "$3$", "$\\dfrac{1}{3}$"], "answer": 1, "method": "Áp dụng công thức khoảng cách từ điểm đến mặt phẳng.", "solution": "$d(M,(P)) = \\dfrac{|2(1) - 2 + 2(-1) - 5|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\dfrac{|-7|}{3} = \\dfrac{7}{3}$. <strong>Chọn B.</strong>"}, {"id": "C5B1-3", "part": "II", "num": 3, "type": "tf", "points": 1.0, "prompt": "Trong không gian $Oxyz$, cho mặt phẳng $(P): 2x - 2y + z - 3 = 0$ và mặt phẳng $(Q): 2x - 2y + z + 6 = 0$. Xét tính đúng sai:", "items": [{"label": "a", "text": "Hai mặt phẳng $(P)$ và $(Q)$ song song với nhau.", "answer": true}, {"label": "b", "text": "Điểm $A(1;0;1)$ thuộc mặt phẳng $(P)$.", "answer": true}, {"label": "c", "text": "Khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$ bằng $9$.", "answer": false}, {"label": "d", "text": "Mặt phẳng $(R): x + y - 2 = 0$ vuông góc với mặt phẳng $(P)$.", "answer": true}], "method": "Kiểm tra tỉ lệ vectơ pháp tuyến, thay tọa độ điểm, tính $d((P),(Q)) = \\dfrac{|D_1 - D_2|}{|\\vec{n}|}$ và tích vô hướng $\\vec{n}_R \\cdot \\vec{n}_P$.", "solution": "<ul class='sol-list'><li><strong>a) Đúng.</strong> Cùng vectơ pháp tuyến $(2;-2;1)$ và $-3 \\ne 6$.</li><li><strong>b) Đúng.</strong> $2(1) - 2(0) + 1 - 3 = 0$.</li><li><strong>c) Sai.</strong> $d((P),(Q)) = \\dfrac{|6 - (-3)|}{\\sqrt{4+4+1}} = \\dfrac{9}{3} = 3 \\ne 9$.</li><li><strong>d) Đúng.</strong> $\\vec{n}_R\\cdot\\vec{n}_P = 1\\cdot 2 + 1\\cdot(-2) + 0\\cdot 1 = 0$.</li></ul>"}, {"id": "C5B1-4", "part": "III", "num": 4, "type": "short", "points": 1.0, "prompt": "Trong không gian $Oxyz$, cho ba điểm $A(1;0;0)$, $B(0;2;0)$, $C(0;0;3)$. Tính khoảng cách từ gốc tọa độ $O$ đến mặt phẳng $(ABC)$ (làm tròn đến hàng phần trăm).", "answer": "0,86", "accepted": ["0,86", "0.86"], "method": "Viết phương trình đoạn chắn $(ABC): \\dfrac{x}{1}+\\dfrac{y}{2}+\\dfrac{z}{3}=1 \\Leftrightarrow 6x+3y+2z-6=0$, rồi tính $d(O,(ABC))$.", "solution": "Phương trình mặt phẳng $(ABC)$: $\\dfrac{x}{1} + \\dfrac{y}{2} + \\dfrac{z}{3} = 1 \\Leftrightarrow 6x + 3y + 2z - 6 = 0$.<br>$d(O,(ABC)) = \\dfrac{|-6|}{\\sqrt{6^2 + 3^2 + 2^2}} = \\dfrac{6}{7} \\approx \\mathbf{0,86}$."}]}, {"id": "L12C5B2", "title": "Bài 2. Phương trình đường thẳng trong không gian", "duration": 25, "summary": "<ul><li>Đường thẳng qua $M_0(x_0;y_0;z_0)$ có VTCP $\\vec{u}=(a;b;c)$: phương trình tham số $x=x_0+at,\\; y=y_0+bt,\\; z=z_0+ct$.</li><li>Phương trình chính tắc (khi $abc \\ne 0$): $\\dfrac{x-x_0}{a} = \\dfrac{y-y_0}{b} = \\dfrac{z-z_0}{c}$.</li></ul>", "questions": [{"id": "C5B2-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Trong không gian $Oxyz$, vectơ nào sau đây là một vectơ chỉ phương của đường thẳng $d: \\dfrac{x-1}{2} = \\dfrac{y+2}{-1} = \\dfrac{z-3}{4}$?", "options": ["$\\vec{u} = (1;-2;3)$", "$\\vec{u} = (2;-1;4)$", "$\\vec{u} = (2;1;4)$", "$\\vec{u} = (-1;2;-3)$"], "answer": 1, "method": "Vectơ chỉ phương là bộ ba mẫu số trong phương trình chính tắc.", "solution": "Đường thẳng $d$ có một vectơ chỉ phương là $\\vec{u} = (2;-1;4)$. <strong>Chọn B.</strong>"}, {"id": "C5B2-2", "part": "I", "num": 2, "type": "mcq", "points": 0.5, "prompt": "Đường thẳng đi qua hai điểm $A(1;2;3)$ và $B(3;0;5)$ có một vectơ chỉ phương là", "options": ["$(1;-1;1)$", "$(2;2;8)$", "$(1;1;1)$", "$(2;-2;-2)$"], "answer": 0, "method": "Tính $\\overrightarrow{AB} = (2;-2;2)$ rồi rút gọn cùng phương.", "solution": "$\\overrightarrow{AB} = (2;-2;2) = 2(1;-1;1)$, nên một VTCP là $(1;-1;1)$. <strong>Chọn A.</strong>"}, {"id": "C5B2-3", "part": "III", "num": 3, "type": "short", "points": 1.0, "prompt": "Trong không gian $Oxyz$, gọi $M(a;b;c)$ là giao điểm của đường thẳng $d: \\begin{cases} x = 1 + t \\\\ y = 2 - t \\\\ z = 3 + 2t \\end{cases}$ và mặt phẳng $(P): x + y + z - 10 = 0$. Tính $a + 2b + c$.", "answer": "10", "accepted": ["10"], "method": "Thay phương trình tham số của $d$ vào $(P)$ tìm $t$, suy ra tọa độ $M$.", "solution": "Thay vào $(P)$: $(1+t) + (2-t) + (3+2t) - 10 = 0 \\Leftrightarrow 2t - 4 = 0 \\Leftrightarrow t = 2$.<br>Suy ra $M(3;0;7)$, vậy $a + 2b + c = 3 + 0 + 7 = \\mathbf{10}$."}]}, {"id": "L12C5B3", "title": "Bài 3. Công thức tính góc trong không gian", "duration": 25, "summary": "<ul><li>Góc giữa 2 đường thẳng: $\\cos(d_1,d_2) = \\dfrac{|\\vec{u}_1\\cdot\\vec{u}_2|}{|\\vec{u}_1|\\cdot|\\vec{u}_2|}$.</li><li>Góc giữa đường thẳng và mặt phẳng: $\\sin(d,(P)) = \\dfrac{|\\vec{u}\\cdot\\vec{n}|}{|\\vec{u}|\\cdot|\\vec{n}|}$.</li><li>Góc giữa 2 mặt phẳng: $\\cos((P),(Q)) = \\dfrac{|\\vec{n}_1\\cdot\\vec{n}_2|}{|\\vec{n}_1|\\cdot|\\vec{n}_2|}$.</li></ul>", "questions": [{"id": "C5B3-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Góc giữa hai đường thẳng có vectơ chỉ phương lần lượt là $\\vec{u}_1 = (1;1;0)$ và $\\vec{u}_2 = (0;1;1)$ bằng", "options": ["$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$"], "answer": 2, "method": "Tính $\\cos\\varphi = \\dfrac{|\\vec{u}_1\\cdot\\vec{u}_2|}{|\\vec{u}_1||\\vec{u}_2|}$.", "solution": "$\\cos\\varphi = \\dfrac{|0 + 1 + 0|}{\\sqrt{2}\\cdot\\sqrt{2}} = \\dfrac{1}{2} \\Rightarrow \\varphi = 60^\\circ$. <strong>Chọn C.</strong>"}, {"id": "C5B3-2", "part": "III", "num": 2, "type": "short", "points": 1.0, "prompt": "Trong không gian $Oxyz$, cho đường thẳng $d$ có vectơ chỉ phương $\\vec{u} = (1;2;2)$ và mặt phẳng $(P): 2x - y + 2z - 1 = 0$. Tính $\\sin(d,(P))$ (làm tròn đến hàng phần trăm).", "answer": "0,44", "accepted": ["0,44", "0.44"], "method": "Áp dụng $\\sin(d,(P)) = \\dfrac{|\\vec{u}\\cdot\\vec{n}|}{|\\vec{u}||\\vec{n}|}$.", "solution": "$\\vec{n} = (2;-1;2)$, $|\\vec{u}| = 3$, $|\\vec{n}| = 3$, $\\vec{u}\\cdot\\vec{n} = 2 - 2 + 4 = 4$.<br>Suy ra $\\sin(d,(P)) = \\dfrac{4}{3\\cdot 3} = \\dfrac{4}{9} \\approx \\mathbf{0,44}$."}]}, {"id": "L12C5B4", "title": "Bài 4. Phương trình mặt cầu", "duration": 25, "summary": "<ul><li>Mặt cầu tâm $I(a;b;c)$, bán kính $R$: $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$.</li><li>Dạng khai triển $x^2+y^2+z^2 - 2ax - 2by - 2cz + d = 0$ có $R = \\sqrt{a^2+b^2+c^2-d}$.</li><li>Mặt phẳng cắt mặt cầu theo đường tròn giao tuyến bán kính $r = \\sqrt{R^2 - d^2}$.</li></ul>", "questions": [{"id": "C5B4-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 6z - 2 = 0$ có tâm $I$ và bán kính $R$ là", "options": ["$I(1;-2;3),\\; R = 4$", "$I(-1;2;-3),\\; R = 4$", "$I(1;-2;3),\\; R = 16$", "$I(2;-4;6),\\; R = 4$"], "answer": 0, "method": "Chia hệ số $x,y,z$ cho $-2$ để lấy tâm $I$, rồi tính $R = \\sqrt{a^2+b^2+c^2-d}$.", "solution": "Tâm $I(1;-2;3)$ và bán kính $R = \\sqrt{1^2 + (-2)^2 + 3^2 - (-2)} = \\sqrt{16} = 4$. <strong>Chọn A.</strong>"}, {"id": "C5B4-2", "part": "III", "num": 2, "type": "short", "points": 1.0, "prompt": "Cho mặt cầu $(S)$ tâm $I$, bán kính $R = 5$. Mặt phẳng $(P)$ cách tâm $I$ một khoảng $d = 3$ cắt mặt cầu $(S)$ theo giao tuyến là một đường tròn (tham khảo hình vẽ bên). Tính bán kính $r$ của đường tròn giao tuyến đó.", "svg": "<svg viewBox=\"0 0 280 210\" class=\"math-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"280\" height=\"210\" fill=\"#ffffff\" rx=\"8\"/>\n  <circle cx=\"140\" cy=\"105\" r=\"76\" fill=\"#f0f9ff\" stroke=\"#0f4c81\" stroke-width=\"2.2\"/>\n  <ellipse cx=\"140\" cy=\"140\" rx=\"64\" ry=\"18\" fill=\"#ccfbf1\" fill-opacity=\"0.7\" stroke=\"#0d9488\" stroke-width=\"2\"/>\n  <line x1=\"140\" y1=\"105\" x2=\"140\" y2=\"140\" stroke=\"#dc2626\" stroke-width=\"1.9\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"140\" y1=\"105\" x2=\"204\" y2=\"140\" stroke=\"#0f4c81\" stroke-width=\"2\"/>\n  <line x1=\"140\" y1=\"140\" x2=\"204\" y2=\"140\" stroke=\"#0d9488\" stroke-width=\"2\"/>\n  <polyline points=\"140,128 152,128 152,140\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.3\"/>\n  <circle cx=\"140\" cy=\"105\" r=\"3.6\" fill=\"#0f172a\"/>\n  <circle cx=\"140\" cy=\"140\" r=\"3.4\" fill=\"#0d9488\"/>\n  <text x=\"132\" y=\"100\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"end\" fill=\"#0f172a\">I</text>\n  <text x=\"132\" y=\"154\" font-size=\"13.5\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"end\" fill=\"#0d9488\">H</text>\n  <text x=\"128\" y=\"126\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"end\" fill=\"#dc2626\">d = 3</text>\n  <text x=\"180\" y=\"118\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f4c81\">R = 5</text>\n  <text x=\"172\" y=\"155\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0d9488\">r = ?</text>\n</svg>", "answer": "4", "accepted": ["4"], "method": "Áp dụng định lí Pythagore trong tam giác vuông $IHM$: $r = \\sqrt{R^2 - d^2}$.", "solution": "Bán kính đường tròn giao tuyến: $r = \\sqrt{R^2 - d^2} = \\sqrt{5^2 - 3^2} = \\mathbf{4}$."}]}, {"id": "L12C5OT", "title": "Ôn tập Chương V & Toán thực tế Oxyz", "duration": 25, "summary": "<ul><li>Khoảng cách giữa hai điểm $A(x_A;y_A;z_A)$ và $B(x_B;y_B;z_B)$: $AB = \\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$.</li><li>Ứng dụng mô hình hóa tọa độ thiết bị bay (drone), vùng phủ sóng radar (mặt cầu), mái nhà/cầu (mặt phẳng, đường thẳng).</li></ul>", "questions": [{"id": "C5OT-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Trong không gian $Oxyz$ (đơn vị: mét), một chiếc flycam bay thẳng từ vị trí $A(10;20;30)$ đến vị trí $B(40;60;30)$. Quãng đường flycam đã bay bằng", "options": ["$40\\text{ m}$", "$50\\text{ m}$", "$60\\text{ m}$", "$70\\text{ m}$"], "answer": 1, "method": "Tính độ dài đoạn thẳng $AB$.", "solution": "$AB = \\sqrt{(40-10)^2 + (60-20)^2 + (30-30)^2} = \\sqrt{30^2 + 40^2} = 50\\text{ (m)}$. <strong>Chọn B.</strong>"}, {"id": "C5OT-2", "part": "III", "num": 2, "type": "short", "points": 1.0, "prompt": "Một trạm phát sóng đặt tại $I(2;-1;4)$ có bán kính phủ sóng $R = 5\\text{ km}$. Một người đứng tại điểm $M(5;3;4)$ có nằm trong vùng phủ sóng không? Khoảng cách $IM$ bằng bao nhiêu km?", "answer": "5", "accepted": ["5"], "method": "Tính $IM = \\sqrt{(5-2)^2 + (3+1)^2 + (4-4)^2}$.", "solution": "$IM = \\sqrt{3^2 + 4^2 + 0^2} = \\mathbf{5}\\text{ (km)}$ (nằm đúng trên biên vùng phủ sóng)."}]}]}, {"id": "C6", "title": "Chương VI. Xác suất có điều kiện", "lessons": [{"id": "L12C6B1", "title": "Bài 1 & 2. Xác suất có điều kiện – Công thức Bayes", "duration": 30, "summary": "<ul><li>Xác suất có điều kiện: $P(A|B) = \\dfrac{P(AB)}{P(B)}$ (với $P(B) > 0$).</li><li>Công thức nhân xác suất: $P(AB) = P(B)\\cdot P(A|B)$.</li><li>Công thức xác suất toàn phần: $P(A) = P(B)P(A|B) + P(\\overline{B})P(A|\\overline{B})$.</li><li>Công thức Bayes: $P(B|A) = \\dfrac{P(B)P(A|B)}{P(A)}$.</li></ul>", "questions": [{"id": "C6B1-1", "part": "I", "num": 1, "type": "mcq", "points": 0.5, "prompt": "Cho hai biến cố $A, B$ có $P(A) = 0{,}4$, $P(B) = 0{,}5$ và $P(AB) = 0{,}2$. Giá trị $P(A|B)$ bằng", "options": ["$0{,}2$", "$0{,}4$", "$0{,}5$", "$0{,}8$"], "answer": 1, "method": "Áp dụng công thức $P(A|B) = \\dfrac{P(AB)}{P(B)}$.", "solution": "$P(A|B) = \\dfrac{0{,}2}{0{,}5} = 0{,}4$. <strong>Chọn B.</strong>"}, {"id": "C6B1-2", "part": "II", "num": 2, "type": "tf", "points": 1.0, "prompt": "Một phân xưởng có hai máy sản xuất cùng một loại linh kiện: Máy I sản xuất $60\\%$ tổng sản lượng với tỉ lệ phế phẩm $2\\%$; Máy II sản xuất $40\\%$ tổng sản lượng với tỉ lệ phế phẩm $5\\%$. Chọn ngẫu nhiên một linh kiện của phân xưởng. Xét tính đúng sai:", "items": [{"label": "a", "text": "Xác suất linh kiện chọn ra do Máy I sản xuất là $0{,}6$.", "answer": true}, {"label": "b", "text": "Xác suất để linh kiện chọn ra là phế phẩm bằng $0{,}032$.", "answer": true}, {"label": "c", "text": "Xác suất để linh kiện chọn ra là sản phẩm đạt chuẩn bằng $0{,}97$.", "answer": false}, {"label": "d", "text": "Biết linh kiện chọn ra là phế phẩm, xác suất nó do Máy I sản xuất là $0{,}375$.", "answer": true}], "method": "Áp dụng công thức xác suất toàn phần và công thức Bayes.", "solution": "<ul class='sol-list'><li><strong>a) Đúng.</strong> $P(M_1) = 0{,}6$.</li><li><strong>b) Đúng.</strong> $P(A) = 0{,}6\\cdot 0{,}02 + 0{,}4\\cdot 0{,}05 = 0{,}012 + 0{,}020 = 0{,}032$.</li><li><strong>c) Sai.</strong> $P(\\overline{A}) = 1 - 0{,}032 = 0{,}968 \\ne 0{,}97$.</li><li><strong>d) Đúng.</strong> $P(M_1|A) = \\dfrac{0{,}012}{0{,}032} = 0{,}375$.</li></ul>"}, {"id": "C6B1-3", "part": "III", "num": 3, "type": "short", "points": 1.0, "prompt": "Một hộp có $6$ viên bi đỏ và $4$ viên bi xanh. Lấy lần lượt không hoàn lại $2$ viên bi. Biết viên bi lấy lần thứ nhất màu đỏ, tính xác suất để viên bi lấy lần thứ hai cũng màu đỏ (làm tròn đến hàng phần trăm).", "answer": "0,56", "accepted": ["0,56", "0.56"], "method": "Sau khi lấy 1 bi đỏ, trong hộp còn 9 bi gồm 5 bi đỏ và 4 bi xanh.", "solution": "Khi lần 1 đã lấy 1 bi đỏ, trong hộp còn $9$ viên bi trong đó có $5$ viên bi đỏ.<br>Xác suất cần tìm là $\\dfrac{5}{9} \\approx \\mathbf{0,56}$."}]}]}]};
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const TF_PTS = [0, 0.1, 0.25, 0.5, 1.0];
+
+    const state = {
+      view: 'portal', // 'portal' | 'lecture' | 'practice' | 'exam' | 'beamer'
+      lessonId: null,
+      query: '',
+      openSol: {},
+      pracAns: {},
+      pracChk: {},
+      examAns: {},
+      examSub: false,
+      examSec: 0,
+      examTid: null,
+      bIdx: 0,
+      bAns: false,
+      bSol: false,
+      bFont: 22
+    };
+
+    function allLessons() {
+      const out = [];
+      COURSE.chapters.forEach(c => c.lessons.forEach(l => out.push({ chapter: c.title, lesson: l })));
+      return out;
+    }
+
+    function getLesson() {
+      const hit = allLessons().find(x => x.lesson.id === state.lessonId);
+      return hit ? hit.lesson : null;
+    }
+
+    function stripAccents(s) {
+      return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    }
+
+    function normShort(s) {
+      return String(s || '').trim().replace(/\s+/g, '').replace(/,/g, '.');
+    }
+
+    function okShort(q, v) {
+      const n = normShort(v);
+      return n.length > 0 && q.accepted.some(a => normShort(a) === n);
+    }
+
+    function scoreTF(q, ansObj) {
+      let c = 0;
+      q.items.forEach((it, i) => { if (ansObj && ansObj[i] === it.answer) c++; });
+      return { c, pts: TF_PTS[c] };
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function fmtTime(sec) {
+      return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    }
+
+    function openLesson(id, mode) {
+      if (state.examTid) clearInterval(state.examTid);
+      state.lessonId = id;
+      state.view = mode;
+      state.openSol = {};
+      state.bIdx = 0;
+      state.bAns = false;
+      state.bSol = false;
+      if (mode === 'exam') {
+        const l = getLesson();
+        state.examAns = {};
+        state.examSub = false;
+        state.examSec = (l.duration || 25) * 60;
+        state.examTid = setInterval(() => {
+          if (state.view !== 'exam' || state.examSub) return;
+          state.examSec = Math.max(0, state.examSec - 1);
+          const tEl = document.getElementById('examClock');
+          if (tEl) tEl.textContent = fmtTime(state.examSec);
+          if (state.examSec <= 0) {
+            clearInterval(state.examTid);
+            state.examSub = true;
+            render();
+          }
+        }, 1000);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goPortal() {
+      if (state.examTid) clearInterval(state.examTid);
+      state.view = 'portal';
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      render();
+    }
+
+    function renderSubbar() {
+      const sb = document.getElementById('subbar');
+      if (state.view === 'portal') {
+        sb.innerHTML = `<div class="khung subbar-inner">
+          <div style="font-weight:800;color:var(--m-dark)">📚 Mục lục Toán 12 – Học kì II (3 Chương · ${allLessons().length} bài)</div>
+          <input type="search" id="portalSearch" class="search-input" value="${state.query.replace(/"/g, '&quot;')}" placeholder="Tìm bài... (vd: tích phân, mặt phẳng, Bayes)" />
+        </div>`;
+        const inp = document.getElementById('portalSearch');
+        inp.addEventListener('input', () => { state.query = inp.value; renderPortal(); });
+        return;
+      }
+      const l = getLesson();
+      sb.innerHTML = `<div class="khung subbar-inner">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="goPortal()">← Mục lục</button>
+          <strong style="color:var(--m-dark)">${l.title}</strong>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn ${state.view === 'lecture' ? 'm-bg' : ''}" onclick="openLesson('${l.id}','lecture')">📖 Bài giảng</button>
+          <button class="btn ${state.view === 'beamer' ? 'm-tc' : ''}" onclick="openLesson('${l.id}','beamer')">🖥️ Trình chiếu</button>
+          <button class="btn ${state.view === 'practice' ? 'm-lt' : ''}" onclick="openLesson('${l.id}','practice')">✍️ Luyện tập</button>
+          <button class="btn ${state.view === 'exam' ? 'm-kt' : ''}" onclick="openLesson('${l.id}','exam')">📝 Kiểm tra</button>
+        </div>
+      </div>`;
+    }
+
+    function renderPortal() {
+      const root = document.getElementById('appRoot');
+      const nq = stripAccents(state.query.trim());
+      let html = '';
+      COURSE.chapters.forEach(ch => {
+        const list = ch.lessons.filter(l => !nq || stripAccents(l.title).includes(nq) || stripAccents(ch.title).includes(nq));
+        if (!list.length) return;
+        html += `<section class="chapter-card">
+          <div class="chapter-head">
+            <span>📁 ${ch.title}</span>
+            <span style="font-size:13px;font-weight:700;color:var(--m-dam)">${list.length} bài</span>
+          </div>
+          ${list.map(l => `
+            <div class="lesson-row">
+              <div>
+                <div class="lesson-title">${l.title}</div>
+                <div class="lesson-sub">${l.questions.length} câu hỏi chuẩn GDPT 2018 · Thời gian kiểm tra: ${l.duration} phút</div>
+              </div>
+              <div class="mode-group">
+                <button class="btn m-bg" onclick="openLesson('${l.id}','lecture')">📖 Bài giảng</button>
+                <button class="btn m-tc" onclick="openLesson('${l.id}','beamer')">🖥️ Trình chiếu</button>
+                <button class="btn m-lt" onclick="openLesson('${l.id}','practice')">✍️ Luyện tập</button>
+                <button class="btn m-kt" onclick="openLesson('${l.id}','exam')">📝 Kiểm tra</button>
+              </div>
+            </div>
+          `).join('')}
+        </section>`;
+      });
+      root.innerHTML = html || `<div class="q-card" style="text-align:center">Không tìm thấy bài phù hợp.</div>`;
+    }
+
+    function qBodyHTML(q) {
+      return `<div class="q-body">
+        <div class="q-text">${q.prompt}</div>
+        ${q.svg ? `<div class="q-fig">${q.svg}</div>` : ''}
+      </div>`;
+    }
+
+    function renderLecture() {
+      const l = getLesson();
+      const root = document.getElementById('appRoot');
+      let html = `
+        <div class="theory-box">
+          <h3>📌 Tóm tắt kiến thức &amp; Công thức trọng tâm — ${l.title}</h3>
+          ${l.summary}
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+          <button class="btn primary" onclick="toggleAllSol(true)">👁️ Mở tất cả lời giải</button>
+          <button class="btn" onclick="toggleAllSol(false)">🙈 Ẩn tất cả</button>
+        </div>
+      `;
+      l.questions.forEach(q => {
+        const open = Boolean(state.openSol[q.id]);
+        html += `<article class="q-card">
+          <div class="q-head">
+            <span class="q-badge">Câu ${q.num} (Phần ${q.part})</span>
+            <span style="font-size:13px;color:var(--nhat);font-weight:600">${q.type === 'mcq' ? 'Trắc nghiệm' : q.type === 'tf' ? 'Đúng / Sai' : 'Trả lời ngắn'}</span>
+          </div>
+          ${qBodyHTML(q)}
+          ${q.type === 'mcq' ? `<div class="opts-grid">${q.options.map((o, i) => `
+            <div class="opt-btn ${open && i === q.answer ? 'ok' : ''}" style="cursor:default">
+              <span class="opt-k">${LETTERS[i]}</span><span>${o}</span>
+            </div>`).join('')}</div>` : ''}
+          ${q.type === 'tf' ? `<div class="tf-list">${q.items.map(it => `
+            <div class="tf-row ${open ? (it.answer ? 'ok' : 'no') : ''}">
+              <div><strong>${it.label})</strong> ${it.text}</div>
+              ${open ? `<strong style="color:${it.answer ? 'var(--ok)' : 'var(--no)'}">${it.answer ? 'Đúng' : 'Sai'}</strong>` : ''}
+            </div>`).join('')}</div>` : ''}
+          <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button class="btn ${open ? '' : 'primary'}" onclick="toggleSol('${q.id}')">${open ? '▲ Ẩn lời giải' : '▼ Xem phương pháp & lời giải'}</button>
+            ${q.type === 'short' && open ? `<span class="pill ok" style="margin:0">Đáp số: ${q.answer}</span>` : ''}
+          </div>
+          ${open ? `<div class="sol-box"><div class="sol-method"><strong>Phương pháp:</strong> ${q.method}</div><div><strong>Lời giải:</strong> ${q.solution}</div></div>` : ''}
+        </article>`;
+      });
+      root.innerHTML = html;
+      renderMath(root);
+    }
+
+    function renderPractice() {
+      const l = getLesson();
+      const root = document.getElementById('appRoot');
+      let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <strong style="color:var(--m-dark)">✍️ Chế độ Luyện tập — Làm từng câu nhận phản hồi ngay</strong>
+        <button class="btn" onclick="resetPractice()">🔄 Làm lại bài này</button>
+      </div>`;
+      l.questions.forEach(q => {
+        const chk = Boolean(state.pracChk[q.id]);
+        let bCls = '', fb = '';
+        if (chk) {
+          if (q.type === 'mcq') {
+            const ok = state.pracAns[q.id] === q.answer;
+            bCls = ok ? ' ok-b' : ' no-b';
+            fb = ok ? `<div class="pill ok">✓ Chính xác!</div>` : `<div class="pill no">✗ Chưa đúng. Đáp án là ${LETTERS[q.answer]}.</div>`;
+          } else if (q.type === 'tf') {
+            const r = scoreTF(q, state.pracAns[q.id]);
+            bCls = r.c === 4 ? ' ok-b' : ' no-b';
+            fb = `<div class="pill ${r.c === 4 ? 'ok' : 'no'}">Đúng ${r.c}/4 ý (+${r.pts.toFixed(2).replace('.', ',')} điểm)</div>`;
+          } else {
+            const ok = okShort(q, state.pracAns[q.id]);
+            bCls = ok ? ' ok-b' : ' no-b';
+            fb = ok ? `<div class="pill ok">✓ Chính xác!</div>` : `<div class="pill no">✗ Chưa đúng. Đáp số là ${q.answer}.</div>`;
+          }
+        }
+        html += `<article class="q-card${bCls}">
+          <div class="q-head"><span class="q-badge">Câu ${q.num} (Phần ${q.part})</span></div>
+          ${qBodyHTML(q)}
+          ${q.type === 'mcq' ? `<div class="opts-grid">${q.options.map((o, i) => {
+            let c = '';
+            if (chk) { if (i === q.answer) c = 'ok'; else if (i === state.pracAns[q.id]) c = 'no'; }
+            return `<button class="opt-btn ${c}" ${chk ? 'disabled' : ''} onclick="pPickMCQ('${q.id}',${i})"><span class="opt-k">${LETTERS[i]}</span><span>${o}</span></button>`;
+          }).join('')}</div>` : ''}
+          ${q.type === 'tf' ? `<div class="tf-list">${q.items.map((it, i) => {
+            const a = (state.pracAns[q.id] || {})[i];
+            const rc = chk ? (a === it.answer ? 'ok' : 'no') : '';
+            return `<div class="tf-row ${rc}">
+              <div><strong>${it.label})</strong> ${it.text}</div>
+              <div class="tf-btns">
+                <button class="tf-b ${a === true ? 's-t' : ''}" ${chk ? 'disabled' : ''} onclick="pPickTF('${q.id}',${i},true)">Đúng</button>
+                <button class="tf-b ${a === false ? 's-f' : ''}" ${chk ? 'disabled' : ''} onclick="pPickTF('${q.id}',${i},false)">Sai</button>
+              </div>
+            </div>`;
+          }).join('')}</div>${!chk ? `<div style="margin-top:10px"><button class="btn primary" onclick="pCheck('${q.id}')">✓ Kiểm tra 4 ý</button></div>` : ''}` : ''}
+          ${q.type === 'short' ? `<div class="short-row">
+            <input class="short-in ${chk ? (okShort(q, state.pracAns[q.id]) ? 'ok' : 'no') : ''}" value="${(state.pracAns[q.id] || '').replace(/"/g, '&quot;')}" placeholder="Nhập đáp số" ${chk ? 'disabled' : ''} oninput="state.pracAns['${q.id}']=this.value" onkeydown="if(event.key==='Enter') pCheck('${q.id}')" />
+            ${!chk ? `<button class="btn primary" onclick="pCheck('${q.id}')">✓ Kiểm tra</button>` : ''}
+          </div>` : ''}
+          ${fb}
+          ${chk ? `<div class="sol-box"><div class="sol-method"><strong>Phương pháp:</strong> ${q.method}</div><div><strong>Lời giải:</strong> ${q.solution}</div></div>` : ''}
+        </article>`;
+      });
+      root.innerHTML = html;
+      renderMath(root);
+    }
+
+    function renderExam() {
+      const l = getLesson();
+      const root = document.getElementById('appRoot');
+      let maxPts = 0, gotPts = 0;
+      l.questions.forEach(q => {
+        maxPts += q.points;
+        if (!state.examSub) return;
+        if (q.type === 'mcq' && state.examAns[q.id] === q.answer) gotPts += q.points;
+        if (q.type === 'tf') gotPts += scoreTF(q, state.examAns[q.id]).pts;
+        if (q.type === 'short' && okShort(q, state.examAns[q.id])) gotPts += q.points;
+      });
+      const score10 = maxPts ? ((gotPts / maxPts) * 10) : 0;
+
+      let html = `<div class="theory-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <strong style="font-size:16px;color:var(--m-dark)">⏱️ Kiểm tra bấm giờ: ${l.title}</strong>
+          <div style="font-size:13.5px;color:var(--nhat)">Chấm điểm tự động chuẩn GDPT 2018 (Đúng/Sai: 0,1 – 0,25 – 0,5 – 1,0đ)</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="font-size:24px;font-weight:800;color:var(--c-kt)" id="examClock">${fmtTime(state.examSec)}</div>
+          ${!state.examSub
+            ? `<button class="btn m-bg" onclick="submitExam()">✅ Nộp bài</button>`
+            : `<span class="pill ok" style="margin:0;font-size:15px">Điểm: ${score10.toFixed(2).replace('.', ',')} / 10</span><button class="btn" onclick="openLesson('${l.id}','exam')">🔄 Thi lại</button>`
+          }
+        </div>
+      </div>`;
+
+      l.questions.forEach(q => {
+        const sub = state.examSub;
+        html += `<article class="q-card">
+          <div class="q-head"><span class="q-badge">Câu ${q.num} (Phần ${q.part})</span></div>
+          ${qBodyHTML(q)}
+          ${q.type === 'mcq' ? `<div class="opts-grid">${q.options.map((o, i) => {
+            let c = '';
+            if (sub) { if (i === q.answer) c = 'ok'; else if (i === state.examAns[q.id]) c = 'no'; }
+            else if (i === state.examAns[q.id]) c = 'sel';
+            return `<button class="opt-btn ${c}" ${sub ? 'disabled' : ''} onclick="ePickMCQ('${q.id}',${i})"><span class="opt-k">${LETTERS[i]}</span><span>${o}</span></button>`;
+          }).join('')}</div>` : ''}
+          ${q.type === 'tf' ? `<div class="tf-list">${q.items.map((it, i) => {
+            const a = (state.examAns[q.id] || {})[i];
+            const rc = sub ? (a === it.answer ? 'ok' : 'no') : '';
+            return `<div class="tf-row ${rc}">
+              <div><strong>${it.label})</strong> ${it.text}</div>
+              <div class="tf-btns">
+                <button class="tf-b ${a === true ? 's-t' : ''}" ${sub ? 'disabled' : ''} onclick="ePickTF('${q.id}',${i},true)">Đúng</button>
+                <button class="tf-b ${a === false ? 's-f' : ''}" ${sub ? 'disabled' : ''} onclick="ePickTF('${q.id}',${i},false)">Sai</button>
+              </div>
+            </div>`;
+          }).join('')}</div>` : ''}
+          ${q.type === 'short' ? `<div class="short-row">
+            <input class="short-in ${sub ? (okShort(q, state.examAns[q.id]) ? 'ok' : 'no') : ''}" value="${(state.examAns[q.id] || '').replace(/"/g, '&quot;')}" placeholder="Nhập kết quả" ${sub ? 'disabled' : ''} oninput="state.examAns['${q.id}']=this.value" />
+            ${sub ? `<span class="pill ${okShort(q, state.examAns[q.id]) ? 'ok' : 'no'}" style="margin:0">${okShort(q, state.examAns[q.id]) ? '✓ Đúng' : '✗ Đáp số: ' + q.answer}</span>` : ''}
+          </div>` : ''}
+          ${sub ? `<div class="sol-box"><div class="sol-method"><strong>Phương pháp:</strong> ${q.method}</div><div><strong>Lời giải:</strong> ${q.solution}</div></div>` : ''}
+        </article>`;
+      });
+      root.innerHTML = html;
+      renderMath(root);
+    }
+
+    function renderBeamer() {
+      const l = getLesson();
+      const q = l.questions[state.bIdx];
+      const root = document.getElementById('appRoot');
+      root.innerHTML = `<div class="beamer-wrap">
+        <div class="beamer-card">
+          <div class="beamer-top">
+            <div><strong>${l.title}</strong> · Slide ${state.bIdx + 1} / ${l.questions.length}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn" style="min-height:36px;padding:4px 10px" onclick="bFont(-2)">A−</button>
+              <button class="btn" style="min-height:36px;padding:4px 10px" onclick="bFont(2)">A+</button>
+              <button class="btn" style="min-height:36px;padding:4px 10px" onclick="toggleFS()">⛶ Toàn màn hình</button>
+              <button class="btn" style="min-height:36px;padding:4px 10px" onclick="openLesson('${l.id}','lecture')">✕ Thoát</button>
+            </div>
+          </div>
+          <div class="beamer-body" style="--bf:${state.bFont}px">
+            <div class="q-head">
+              <span class="q-badge" style="font-size:0.78em">Câu ${q.num} (Phần ${q.part})</span>
+              <span style="font-size:0.72em;color:var(--nhat);font-weight:700">Thầy Hồng Trung – 0917 668 948</span>
+            </div>
+            ${qBodyHTML(q)}
+            ${q.type === 'mcq' ? `<div class="opts-grid">${q.options.map((o, i) => `
+              <div class="opt-btn ${state.bAns && i === q.answer ? 'ok' : ''}" style="cursor:default">
+                <span class="opt-k">${LETTERS[i]}</span><span>${o}</span>
+              </div>`).join('')}</div>` : ''}
+            ${q.type === 'tf' ? `<div class="tf-list">${q.items.map(it => `
+              <div class="tf-row ${state.bAns ? (it.answer ? 'ok' : 'no') : ''}">
+                <div><strong>${it.label})</strong> ${it.text}</div>
+                ${state.bAns ? `<strong>${it.answer ? 'Đúng' : 'Sai'}</strong>` : ''}
+              </div>`).join('')}</div>` : ''}
+            ${q.type === 'short' && state.bAns ? `<div class="pill ok" style="font-size:0.95em;padding:8px 16px">Đáp số: ${q.answer}</div>` : ''}
+            ${state.bSol ? `<div class="sol-box"><div class="sol-method"><strong>Phương pháp:</strong> ${q.method}</div><div><strong>Lời giải:</strong> ${q.solution}</div></div>` : ''}
+          </div>
+          <div class="beamer-foot">
+            <div style="font-size:13px;color:var(--nhat);font-weight:600">Phím tắt: ←/→ Chuyển câu · Space Đáp án · Enter Lời giải · F Toàn màn hình</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" onclick="bNav(-1)" ${state.bIdx === 0 ? 'disabled' : ''}>← Trước</button>
+              <button class="btn primary" onclick="bToggleAns()">${state.bAns ? '🙈 Ẩn đáp án' : '✓ Hiện đáp án'}</button>
+              <button class="btn m-tc" onclick="bToggleSol()">${state.bSol ? '▲ Ẩn lời giải' : '💡 Hiện lời giải'}</button>
+              <button class="btn" onclick="bNav(1)" ${state.bIdx === l.questions.length - 1 ? 'disabled' : ''}>Sau →</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      renderMath(root);
+    }
+
+    function render() {
+      renderSubbar();
+      if (state.view === 'portal') renderPortal();
+      else if (state.view === 'lecture') renderLecture();
+      else if (state.view === 'practice') renderPractice();
+      else if (state.view === 'exam') renderExam();
+      else if (state.view === 'beamer') renderBeamer();
+    }
+
+    window.openLesson = openLesson;
+    window.goPortal = goPortal;
+    window.toggleSol = id => { state.openSol[id] = !state.openSol[id]; renderLecture(); };
+    window.toggleAllSol = v => { getLesson().questions.forEach(q => state.openSol[q.id] = v); renderLecture(); };
+    window.pPickMCQ = (id, i) => { state.pracAns[id] = i; state.pracChk[id] = true; renderPractice(); };
+    window.pPickTF = (id, i, v) => { if (!state.pracAns[id]) state.pracAns[id] = {}; state.pracAns[id][i] = v; renderPractice(); };
+    window.pCheck = id => { state.pracChk[id] = true; renderPractice(); };
+    window.resetPractice = () => {
+      getLesson().questions.forEach(q => { delete state.pracAns[q.id]; delete state.pracChk[q.id]; });
+      renderPractice();
+    };
+    window.ePickMCQ = (id, i) => { state.examAns[id] = i; renderExam(); };
+    window.ePickTF = (id, i, v) => { if (!state.examAns[id]) state.examAns[id] = {}; state.examAns[id][i] = v; renderExam(); };
+    window.submitExam = () => { state.examSub = true; if (state.examTid) clearInterval(state.examTid); renderExam(); };
+    window.bNav = d => {
+      const l = getLesson();
+      const n = state.bIdx + d;
+      if (n >= 0 && n < l.questions.length) { state.bIdx = n; state.bAns = false; state.bSol = false; renderBeamer(); }
+    };
+    window.bToggleAns = () => { state.bAns = !state.bAns; renderBeamer(); };
+    window.bToggleSol = () => { state.bSol = !state.bSol; if (state.bSol) state.bAns = true; renderBeamer(); };
+    window.bFont = d => { state.bFont = Math.max(15, Math.min(34, state.bFont + d)); renderBeamer(); };
+    window.toggleFS = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    };
+
+    document.addEventListener('keydown', e => {
+      if (state.view !== 'beamer') return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); bNav(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); bNav(-1); }
+      else if (e.key === ' ') { e.preventDefault(); bToggleAns(); }
+      else if (e.key === 'Enter') { e.preventDefault(); bToggleSol(); }
+      else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFS(); }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      setTimeout(() => renderMath(document.getElementById('appRoot')), 350);
+    });
+  </script>
+</body>
+</html>
